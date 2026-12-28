@@ -7,7 +7,7 @@ Author: Shrenik Zinage, Vrushabh Zinage
 # Required libraries
 import jax.numpy as jnp                             
 import numpy as np                                  
-from scipy.signal import hamming
+from scipy.signal.windows import hamming
 from scipy.fft import fft, ifft
 
 def create_sequences(data, sequence_length):
