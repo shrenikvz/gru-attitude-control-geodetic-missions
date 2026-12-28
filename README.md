@@ -4,13 +4,19 @@ This repository replicates the result of the paper "Leveraging Gated Recurrent U
 
 Authors: [Vrushabh Zinage](https://scholar.google.com/citations?user=hyHy9DQAAAAJ&hl=en&oi=ao), [Shrenik Zinage](https://scholar.google.com/citations?user=CuaVvXsAAAAJ&hl=en), [Srinivas Bettadpur](https://scholar.google.com/citations?user=u4E5AboAAAAJ&hl=en&oi=ao), [Efstathios Bakolas](https://scholar.google.com/citations?user=mnXfihQAAAAJ&hl=en&oi=ao).
 
+<p align="center">
+  <img src="figures/fig1_schematic.svg" width="850" alt="Three-panel schematic. Panel (a) shows the Earth-centered inertial frame and two satellites on the same orbit; the body frame of one satellite has its X axis pointing at the other satellite and its Z axis pointing at the Earth. Panel (b) shows the PID control loop: capacitive detection feeds the PID controller, which drives an actuator with two DVA blocks. Panel (c) shows the same loop with a compensator Δ(t) added in parallel with the PID controller.">
+</p>
+
+**Figure 1 of the paper.** (a) The Earth-centered inertial frame `O_e X_e Y_e Z_e` and the satellite body frame `O_b X_b Y_b Z_b`, with `X_b` along the line of sight to the other satellite. (b) The attitude PID control block in the GRACE-FO satellites ([Kornfeld et al., 2019](https://doi.org/10.2514/1.A34326)). (c) The proposed minimally modified PID controller. A GRU predicts the time-varying disturbance, and its prediction `Δ(t)` is subtracted from the PID output to compensate for it. TikZ source: [`figures/fig1_schematic.tex`](figures/fig1_schematic.tex).
+
 ## Code outline
 
 The code is structured as follows:
 
 + [data](./data): Data for disturbances.
 + [src](./src): Contains the Python codes required to implement the methodology.
-+ [figures](./figures): Contains saved figures.
++ [figures](./figures): Contains saved figures and the TikZ source of the schematic above.
 + [main](./main.py): Python code that implements the methodology. 
 
 ## Installation
